@@ -9,10 +9,8 @@ import { getRootDir } from './utils.ts';
   const srcDir = path.join(rootDir, 'src', 'scripts');
   const outDir = path.join(rootDir, 'bin');
   await fs.mkdir(outDir, { recursive: true });
-  for (const entry of await fs.readdir(outDir)) {
-    if (entry === '.gitignore') continue;
+  for (const entry of await fs.readdir(outDir))
     await fs.rm(path.join(outDir, entry), { recursive: true, force: true });
-  }
 
   const files = (
     await fs.readdir(srcDir, { recursive: true, withFileTypes: true })
