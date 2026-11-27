@@ -1,11 +1,16 @@
+.github/copilot-memories.jsonl
 .agents/
 apm_modules/
-coverage/
+
 node_modules/
 
 .vscode/*
 !.vscode/*.code-snippets
 !.vscode/extensions.json
 !.vscode/launch.json
+!.vscode/mcp.json
 !.vscode/settings.json
 !.vscode/tasks.json
+
+bin/
+coverage/
