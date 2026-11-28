@@ -30,7 +30,7 @@ Project-specific TypeScript coding rules are maintained in:
 - Names should be descriptive and indicate the site or functionality
 - Use Title Case for readability
 
-## When Adding New Bookmarklets
+## When adding new bookmarklets
 
 1. Create the script in the appropriate `src/scripts/` subdirectory
 2. Import utility modules from `src/modules/` as needed
