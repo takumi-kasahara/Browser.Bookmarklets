@@ -1,5 +1,9 @@
-.agents
-apm_modules
-node_modules
+.agents/
+apm_modules/
+node_modules/
 
-bin
+.github/agents/
+.github/instructions/
+
+bin/
+coverage/
