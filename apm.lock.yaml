@@ -7,7 +7,7 @@ dependencies:
     materialization_repo_url: takumi-kasahara/Dotfiles
     name: bookmarklets
     host: github.com
-    resolved_commit: eddf9e9bb571e11bc52bc5104002280f36427614
+    resolved_commit: 9bb8ece3a18c2066827b4ecf8ab0f1369937b61d
     version: unknown
     virtual_path: .apm/skills/bookmarklets
     is_virtual: true
@@ -18,8 +18,8 @@ dependencies:
       - .agents/skills/bookmarklets/SKILL.md
     deployed_file_hashes:
       .agents/skills/bookmarklets/LICENSE: sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-      .agents/skills/bookmarklets/SKILL.md: sha256:85b488bfb52e0cef8ae0455d4327e820cad6bb49571bd28aeb66945fdab5d7b0
-    content_hash: sha256:e0e3fd76becc18d3ab3808d9fd09535f32610465329d49a67ee098ff6957abe7
+      .agents/skills/bookmarklets/SKILL.md: sha256:191421fc862329469ef3d19c676a188c61f0c71b8aa9bc5948b3be0a57f06f27
+    content_hash: sha256:eb4a5365f64fd6e6d17bb3b35456e26ffca24887dd23215ffa225f84c7216c95
     carried_licenses:
       - path: LICENSE
         source: LICENSE
@@ -51,4 +51,4 @@ deployments:
     owners:
       - takumi-kasahara/dotfiles/.apm/skills/bookmarklets
     active_owner: takumi-kasahara/dotfiles/.apm/skills/bookmarklets
-    content_hash: sha256:85b488bfb52e0cef8ae0455d4327e820cad6bb49571bd28aeb66945fdab5d7b0
+    content_hash: sha256:191421fc862329469ef3d19c676a188c61f0c71b8aa9bc5948b3be0a57f06f27
