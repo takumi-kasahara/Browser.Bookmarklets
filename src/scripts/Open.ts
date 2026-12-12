@@ -90,14 +90,18 @@ import { equiv, is, open } from '../modules/WindowExtensions';
         .filter(Boolean)
         .map(id => `https://www.pixiv.net/artworks/${id}`);
     }
-    if (location.pathname === '/ranking.php')
+    const following = new URLPattern({ pathname: '/users/:user_id/following' });
+    if (following.test(location.href)) {
+      const match = following.exec(location.href);
       return Array.from(
-        document.querySelectorAll('.ranking-image-item > a.work'),
+        document.querySelectorAll('a[data-gtm-value][href^="/users/"]'),
       )
         .filter(e => e instanceof HTMLAnchorElement)
+        .filter(a => a.dataset.gtmValue !== match?.pathname.groups?.user_id)
         .map(a => a.href);
+    }
     return Array.from(
-      document.querySelectorAll('a[data-gtm-value][data-gtm-user-id]'),
+      document.querySelectorAll('a[data-gtm-value][href^="/artworks/"]'),
     )
       .filter(e => e instanceof HTMLAnchorElement)
       .filter(a => a.origin === location.origin)
