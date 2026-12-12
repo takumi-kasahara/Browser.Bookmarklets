@@ -5,6 +5,7 @@ import {
   extractYouTubeVideoId,
   toAmazon,
   toCalil,
+  toKeepa,
 } from '../src/modules/IdentifierExtensions';
 
 describe('toAmazon', () => {
@@ -174,5 +175,34 @@ describe('toCalil', () => {
     expect(toCalil('123456789')).toBeNull();
     expect(toCalil('978123456789')).toBeNull();
     expect(toCalil('ABCDEFGHIJ')).toBeNull();
+  });
+});
+
+describe('toKeepa', () => {
+  it('returns Keepa URL for valid 10-char ASIN', () => {
+    expect(toKeepa('1234567890')).toBe(
+      'https://keepa.com/product/5-1234567890',
+    );
+    expect(toKeepa('B0ABCDEFGH')).toBe(
+      'https://keepa.com/product/5-B0ABCDEFGH',
+    );
+  });
+
+  it('trims and uppercases input', () => {
+    expect(toKeepa(' b0abcdefgx ')).toBe(
+      'https://keepa.com/product/5-B0ABCDEFGX',
+    );
+  });
+
+  it('returns null for empty input', () => {
+    expect(toKeepa('')).toBeNull();
+    expect(toKeepa('   ')).toBeNull();
+  });
+
+  it('returns null for invalid ASIN', () => {
+    expect(toKeepa('123456789')).toBeNull();
+    expect(toKeepa('12345678901')).toBeNull();
+    expect(toKeepa('123456789A1')).toBeNull();
+    expect(toKeepa('B0ABC-EFGH')).toBeNull();
   });
 });
