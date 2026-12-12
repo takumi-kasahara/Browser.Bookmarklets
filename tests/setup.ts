@@ -1,10 +1,3 @@
-/**
- * Vitest setup for jsdom environment.
- *
- * jsdom does not implement every browser API the bookmarklets rely on.
- * This file installs minimal polyfills/mocks so module code can run under test.
- */
-
 // jsdom lacks ClipboardItem (used by NavigatorExtensions.copyToClipboard).
 if (typeof globalThis.ClipboardItem === 'undefined') {
   class ClipboardItemPolyfill {
