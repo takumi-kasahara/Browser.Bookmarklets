@@ -4,7 +4,6 @@ import { extractObjects, tryParse } from './JsonExtensions';
 
 /**
  * Extract candidate URLs from embedded structured data (microdata, RDFa, JSON-LD).
- *
  * @param {Document} document
  * @returns {string[]}
  */
@@ -113,7 +112,6 @@ export function extractUrlsFromSchema(document: Document): string[] {
 }
 /**
  * Extract candidate IDs from embedded structured data (microdata, RDFa, JSON-LD).
- *
  * @param {Document} document
  * @returns {string[]}
  */

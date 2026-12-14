@@ -2,7 +2,6 @@ import { is } from './WindowExtensions';
 
 /**
  * Extract the Amazon ASIN from the current page.
- *
  * @param {Document} document
  * @param {string} [href=location.href]
  * @returns {string | null}
@@ -35,7 +34,6 @@ export function extractAmazonAsin(
 }
 /**
  * Extract the YouTube video ID from the current page.
- *
  * @param {string} [href=location.href]
  * @returns {string | null}
  */
@@ -56,7 +54,6 @@ export function extractYouTubeVideoId(
 }
 /**
  * Extract the YouTube playlist ID from the current page.
- *
  * @param {string} [href=location.href]
  * @returns {string | null}
  */
