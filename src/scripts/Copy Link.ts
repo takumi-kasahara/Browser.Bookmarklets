@@ -10,7 +10,7 @@ import { copyToClipboard } from '../modules/NavigatorExtensions';
   await copyToClipboard(
     `Copy link:`,
     new ClipboardItem({
-      'text/plain': new Blob([`${title}\n${url}`]),
+      'text/plain': new Blob([`[${title}](${url})`]),
       'text/html': new Blob([createAnchorElement(url, title)]),
     }),
   );
