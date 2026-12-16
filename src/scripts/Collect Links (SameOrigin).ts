@@ -20,19 +20,21 @@ import { copyToClipboard } from '../modules/NavigatorExtensions';
     collectorState.disconnect();
     state[COLLECTOR] = null;
     const collection = collectedState;
-    const urls = Array.from(collection)
-      .filter(a => a instanceof HTMLAnchorElement)
-      .map(a => a.href)
-      .sort(new Intl.Collator(undefined, { numeric: true }).compare);
     const anchors = Array.from(collection)
       .filter(a => a instanceof HTMLAnchorElement)
-      .map(a => createAnchorElement(a.href, a.innerHTML.trim()));
-    if (urls.length > 0)
+      .sort((a, b) =>
+        new Intl.Collator(undefined, { numeric: true }).compare(a.href, b.href),
+      );
+    const text = anchors.map(a => `[${a.textContent.trim() || ''}](${a.href})`);
+    const html = anchors.map(a =>
+      createAnchorElement(a.href, a.innerHTML.trim() || ''),
+    );
+    if (anchors.length > 0)
       await copyToClipboard(
-        `Copy ${urls.length} URL(s):`,
+        `Copy ${text.length} URL(s):`,
         new ClipboardItem({
-          'text/plain': new Blob([urls.join('\n')]),
-          'text/html': new Blob([anchors.join('<br>')]),
+          'text/plain': new Blob([text.join('\n')]),
+          'text/html': new Blob([html.join('<br>')]),
         }),
       );
   } else {
